@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <!-- ===================== META TAGS ===================== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A professional Weather Dashboard app to check real-time weather conditions for any city worldwide." />
+    <meta name="keywords" content="weather, weather dashboard, weather app, forecast, temperature" />
+    <meta name="author" content="Weather Dashboard" />
+
+    <title>Weather Dashboard — Real-Time Weather App</title>
+
+    <!-- ===================== GOOGLE FONTS ===================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- ===================== STYLESHEETS ===================== -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <!-- Favicon (inline SVG as data URI) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>" />
+  </head>
+
+  <body>
+    <!-- ===================== ANIMATED BACKGROUND ORBS ===================== -->
+    <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+    <!-- ===================== MAIN WRAPPER ===================== -->
+    <div class="app-wrapper">
+
+      <!-- ===== HEADER ===== -->
+      <header class="header">
+        <div class="header__brand">
+          <span class="header__logo" aria-hidden="true">🌤️</span>
+          <h1 class="header__title">Weather Dashboard</h1>
+        </div>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle dark/light mode"
+          title="Toggle theme"
+        >
+          <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true">☀️</span>
+        </button>
+      </header>
+
+      <!-- ===== MAIN CONTENT ===== -->
+      <main class="main">
+
+        <!-- ---- SEARCH SECTION ---- -->
+        <section class="search-section" aria-label="City search">
+
+          <div class="search-bar">
+            <!-- City Search Input -->
+            <div class="search-bar__input-wrap">
+              <span class="search-bar__icon" aria-hidden="true">🔍</span>
+              <input
+                id="city-input"
+                class="search-bar__input"
+                type="text"
+                placeholder="Search for a city…"
+                autocomplete="off"
+                aria-label="Enter city name"
+                maxlength="100"
+              />
+            </div>
+
+            <!-- Search Button -->
+            <button
+              id="search-btn"
+              class="btn btn--primary"
+              aria-label="Search weather"
+            >
+              <span class="btn__text">Search</span>
+              <span class="btn__icon" aria-hidden="true">→</span>
+            </button>
+
+            <!-- Current Location Button -->
+            <button
+              id="location-btn"
+              class="btn btn--secondary"
+              aria-label="Use my current location"
+              title="Use current location"
+            >
+              <span aria-hidden="true">📍</span>
+              <span class="sr-only">My Location</span>
+            </button>
+          </div>
+
+          <!-- Error Message -->
+          <p id="error-msg" class="error-msg" role="alert" aria-live="polite" hidden></p>
+
+          <!-- Recent Search History -->
+          <div id="recent-searches" class="recent-searches" aria-label="Recent searches" hidden>
+            <p class="recent-searches__label">Recent:</p>
+            <div id="recent-tags" class="recent-searches__tags"></div>
+            <button id="clear-history" class="recent-searches__clear" aria-label="Clear search history">✕ Clear</button>
+          </div>
+
+        </section>
+
+        <!-- ---- LOADING SPINNER ---- -->
+        <div id="loader" class="loader" role="status" aria-label="Loading weather data" hidden>
+          <div class="loader__ring"></div>
+          <p class="loader__text">Fetching weather data…</p>
+        </div>
+
+        <!-- ---- WEATHER CARD ---- -->
+        <section id="weather-card" class="weather-card" aria-label="Weather information" hidden>
+
+          <!-- Card Header: City + Date -->
+          <div class="weather-card__header">
+            <div class="weather-card__location">
+              <h2 id="city-name" class="weather-card__city">—</h2>
+              <p id="country-name" class="weather-card__country">—</p>
+            </div>
+            <div class="weather-card__datetime">
+              <p id="weather-date" class="weather-card__date">—</p>
+              <p id="weather-time" class="weather-card__time">—</p>
+            </div>
+          </div>
+
+          <!-- Card Body: Icon + Main Temp -->
+          <div class="weather-card__body">
+            <div class="weather-card__icon-wrap">
+              <img id="weather-icon" class="weather-card__icon" src="" alt="Weather condition icon" width="100" height="100" />
+              <p id="weather-condition" class="weather-card__condition">—</p>
+            </div>
+            <div class="weather-card__temp-wrap">
+              <span id="temperature" class="weather-card__temp">—</span>
+              <span class="weather-card__unit">°C</span>
+            </div>
+          </div>
+
+          <!-- Card Footer: Stats Grid -->
+          <div class="weather-card__stats">
+
+            <div class="stat-item">
+              <span class="stat-item__icon" aria-hidden="true">🌡️</span>
+              <div class="stat-item__info">
+                <span class="stat-item__label">Feels Like</span>
+                <span id="feels-like" class="stat-item__value">—</span>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <span class="stat-item__icon" aria-hidden="true">💧</span>
+              <div class="stat-item__info">
+                <span class="stat-item__label">Humidity</span>
+                <span id="humidity" class="stat-item__value">—</span>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <span class="stat-item__icon" aria-hidden="true">💨</span>
+              <div class="stat-item__info">
+                <span class="stat-item__label">Wind Speed</span>
+                <span id="wind-speed" class="stat-item__value">—</span>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <span class="stat-item__icon" aria-hidden="true">🔵</span>
+              <div class="stat-item__info">
+                <span class="stat-item__label">Pressure</span>
+                <span id="pressure" class="stat-item__value">—</span>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ---- EMPTY STATE (shown on first load) ---- -->
+        <div id="empty-state" class="empty-state" aria-hidden="false">
+          <div class="empty-state__graphic" aria-hidden="true">🌍</div>
+          <h2 class="empty-state__title">Discover the Weather</h2>
+          <p class="empty-state__subtitle">Search for any city or use your current location to get real-time weather information.</p>
+        </div>
+
+      </main>
+
+      <!-- ===== FOOTER ===== -->
+      <footer class="footer">
+        <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap API</a> · Built with ❤️ using HTML, CSS &amp; JS</p>
+      </footer>
+
+    </div><!-- /.app-wrapper -->
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

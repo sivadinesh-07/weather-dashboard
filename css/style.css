@@ -1,0 +1,791 @@
+/* ============================================================
+   Weather Dashboard — style.css
+   Core styles, design tokens, components
+   ============================================================ */
+
+/* ============================================================
+   1. CSS CUSTOM PROPERTIES (Design Tokens)
+   ============================================================ */
+:root {
+  /* --- Brand / Accent --- */
+  --color-accent:        #4f90f5;
+  --color-accent-hover:  #357ae8;
+  --color-accent-glow:   rgba(79, 144, 245, 0.35);
+
+  /* --- Dark Theme (default) --- */
+  --bg-gradient-start:   #0a0f2c;
+  --bg-gradient-mid:     #0d1b4b;
+  --bg-gradient-end:     #091535;
+
+  --orb-1:  rgba(79,  144, 245, 0.18);
+  --orb-2:  rgba(120,  80, 255, 0.14);
+  --orb-3:  rgba(32,  210, 255, 0.10);
+
+  --glass-bg:            rgba(255, 255, 255, 0.06);
+  --glass-border:        rgba(255, 255, 255, 0.12);
+  --glass-shadow:        rgba(0, 0, 0, 0.45);
+
+  --text-primary:   #f0f6ff;
+  --text-secondary: #94adc8;
+  --text-muted:     #5b7a99;
+
+  --input-bg:       rgba(255, 255, 255, 0.07);
+  --input-border:   rgba(255, 255, 255, 0.15);
+  --input-focus:    var(--color-accent);
+
+  --stat-bg:        rgba(255, 255, 255, 0.05);
+  --stat-border:    rgba(255, 255, 255, 0.08);
+
+  --error-color:    #ff6b7a;
+  --error-bg:       rgba(255, 107, 122, 0.12);
+
+  --tag-bg:         rgba(79, 144, 245, 0.15);
+  --tag-border:     rgba(79, 144, 245, 0.30);
+  --tag-hover:      rgba(79, 144, 245, 0.28);
+
+  --footer-color:   rgba(148, 173, 200, 0.55);
+
+  /* --- Spacing --- */
+  --space-xs:  0.375rem;   /*  6px */
+  --space-sm:  0.75rem;    /* 12px */
+  --space-md:  1.25rem;    /* 20px */
+  --space-lg:  2rem;       /* 32px */
+  --space-xl:  3rem;       /* 48px */
+
+  /* --- Typography --- */
+  --font-base:  'Inter', system-ui, sans-serif;
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-md:   1rem;
+  --text-lg:   1.25rem;
+  --text-xl:   1.5rem;
+  --text-2xl:  2rem;
+  --text-3xl:  3rem;
+  --text-4xl:  4.5rem;
+
+  /* --- Radii --- */
+  --radius-sm:  0.5rem;
+  --radius-md:  1rem;
+  --radius-lg:  1.5rem;
+  --radius-xl:  2rem;
+  --radius-full: 9999px;
+
+  /* --- Transitions --- */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   450ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ============================================================
+   2. LIGHT THEME OVERRIDES
+   ============================================================ */
+[data-theme="light"] {
+  --bg-gradient-start:  #cde8ff;
+  --bg-gradient-mid:    #ddf0ff;
+  --bg-gradient-end:    #b8d8f8;
+
+  --orb-1:  rgba(79,  144, 245, 0.22);
+  --orb-2:  rgba(120,  80, 255, 0.12);
+  --orb-3:  rgba(32,  210, 255, 0.14);
+
+  --glass-bg:     rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.80);
+  --glass-shadow: rgba(80, 130, 200, 0.18);
+
+  --text-primary:   #0d1e3a;
+  --text-secondary: #2b5080;
+  --text-muted:     #5a7fa0;
+
+  --input-bg:     rgba(255, 255, 255, 0.75);
+  --input-border: rgba(79, 144, 245, 0.25);
+
+  --stat-bg:     rgba(255, 255, 255, 0.45);
+  --stat-border: rgba(79, 144, 245, 0.15);
+
+  --error-color: #d9374a;
+  --error-bg:    rgba(217, 55, 74, 0.10);
+
+  --tag-bg:     rgba(79, 144, 245, 0.12);
+  --tag-border: rgba(79, 144, 245, 0.30);
+  --tag-hover:  rgba(79, 144, 245, 0.22);
+
+  --footer-color: rgba(43, 80, 128, 0.60);
+}
+
+/* ============================================================
+   3. RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-base);
+  background: linear-gradient(
+    135deg,
+    var(--bg-gradient-start) 0%,
+    var(--bg-gradient-mid)   50%,
+    var(--bg-gradient-end)   100%
+  );
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background var(--transition-slow), color var(--transition-base);
+}
+
+img { display: block; max-width: 100%; }
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+a:hover { opacity: 0.8; text-decoration: underline; }
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* Accessibility: screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+/* ============================================================
+   4. ANIMATED BACKGROUND ORBS
+   ============================================================ */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  pointer-events: none;
+  animation: orbFloat 12s ease-in-out infinite alternate;
+}
+
+.bg-orb--1 {
+  width: 600px; height: 600px;
+  background: var(--orb-1);
+  top: -150px; left: -150px;
+  animation-delay: 0s;
+}
+.bg-orb--2 {
+  width: 500px; height: 500px;
+  background: var(--orb-2);
+  bottom: -100px; right: -100px;
+  animation-delay: -4s;
+}
+.bg-orb--3 {
+  width: 400px; height: 400px;
+  background: var(--orb-3);
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -8s;
+}
+
+@keyframes orbFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -40px) scale(1.08); }
+}
+
+/* ============================================================
+   5. LAYOUT: APP WRAPPER
+   ============================================================ */
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-lg) var(--space-md);
+  gap: var(--space-lg);
+}
+
+/* ============================================================
+   6. HEADER
+   ============================================================ */
+.header {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  animation: slideDown 0.6s var(--transition-slow) both;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.header__logo {
+  font-size: var(--text-xl);
+  animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.header__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   7. THEME TOGGLE
+   ============================================================ */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--stat-bg);
+  border: 1px solid var(--glass-border);
+  font-size: var(--text-lg);
+  transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+}
+.theme-toggle:hover {
+  background: var(--color-accent-glow);
+  border-color: var(--color-accent);
+  transform: rotate(20deg) scale(1.1);
+  box-shadow: 0 0 16px var(--color-accent-glow);
+}
+
+/* Show the right icon based on theme */
+[data-theme="dark"]  .theme-toggle__icon--dark  { display: none; }
+[data-theme="dark"]  .theme-toggle__icon--light { display: inline; }
+[data-theme="light"] .theme-toggle__icon--light { display: none; }
+[data-theme="light"] .theme-toggle__icon--dark  { display: inline; }
+
+/* ============================================================
+   8. MAIN CONTENT AREA
+   ============================================================ */
+.main {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  flex: 1;
+}
+
+/* ============================================================
+   9. SEARCH SECTION
+   ============================================================ */
+.search-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  animation: slideDown 0.6s 0.1s var(--transition-slow) both;
+}
+
+/* Search bar row */
+.search-bar {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Input wrapper */
+.search-bar__input-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar__icon {
+  position: absolute;
+  left: var(--space-md);
+  font-size: var(--text-md);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.search-bar__input {
+  width: 100%;
+  padding: 0.9rem var(--space-md) 0.9rem 3rem;
+  background: var(--input-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  font-size: var(--text-md);
+  font-family: var(--font-base);
+  outline: none;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    background var(--transition-base);
+}
+
+.search-bar__input::placeholder { color: var(--text-muted); }
+
+.search-bar__input:focus {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+  background: var(--input-bg);
+}
+
+/* ============================================================
+   10. BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 0.9rem var(--space-lg);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-md);
+  font-weight: 600;
+  font-family: var(--font-base);
+  white-space: nowrap;
+  transition:
+    background var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    opacity var(--transition-fast);
+}
+
+/* Primary: gradient blue */
+.btn--primary {
+  background: linear-gradient(135deg, #4f90f5 0%, #357ae8 100%);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(79, 144, 245, 0.40);
+}
+.btn--primary:hover {
+  background: linear-gradient(135deg, #5f9ffd 0%, #4286f4 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(79, 144, 245, 0.55);
+}
+.btn--primary:active { transform: translateY(0); }
+
+/* Secondary: ghost style */
+.btn--secondary {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--glass-border);
+  color: var(--text-primary);
+  font-size: var(--text-lg);
+  padding: 0.9rem 1.1rem;
+}
+.btn--secondary:hover {
+  background: var(--color-accent-glow);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px var(--color-accent-glow);
+}
+
+.btn__icon { transition: transform var(--transition-base); }
+.btn--primary:hover .btn__icon { transform: translateX(3px); }
+
+/* ============================================================
+   11. ERROR MESSAGE
+   ============================================================ */
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--error-bg);
+  border: 1px solid rgba(255, 107, 122, 0.25);
+  border-radius: var(--radius-md);
+  color: var(--error-color);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  animation: shake 0.4s ease;
+}
+.error-msg::before { content: "⚠️"; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+/* ============================================================
+   12. RECENT SEARCHES
+   ============================================================ */
+.recent-searches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  animation: fadeIn 0.3s ease;
+}
+
+.recent-searches__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: var(--space-xs);
+}
+
+.recent-searches__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+/* Each city tag chip */
+.tag-chip {
+  padding: 0.25rem 0.75rem;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-accent);
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.tag-chip:hover {
+  background: var(--tag-hover);
+  transform: scale(1.05);
+}
+
+.recent-searches__clear {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+.recent-searches__clear:hover { color: var(--error-color); }
+
+/* ============================================================
+   13. LOADER / SPINNER
+   ============================================================ */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) 0;
+  animation: fadeIn 0.3s ease;
+}
+
+.loader__ring {
+  width: 60px; height: 60px;
+  border: 4px solid var(--glass-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin-loader 0.8s linear infinite;
+}
+
+@keyframes spin-loader {
+  to { transform: rotate(360deg); }
+}
+
+.loader__text {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   14. WEATHER CARD — Glassmorphism
+   ============================================================ */
+.weather-card {
+  width: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 20px 60px var(--glass-shadow),
+    0 0 0 1px rgba(255,255,255,0.04) inset;
+  overflow: hidden;
+  animation: cardReveal 0.6s var(--transition-slow) both;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.weather-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 30px 80px var(--glass-shadow),
+    0 0 40px var(--color-accent-glow);
+}
+
+/* Top colored stripe */
+.weather-card::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #4f90f5, #7c50ff, #20d2ff);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---- Card Header ---- */
+.weather-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--space-lg) var(--space-lg) 0;
+}
+
+.weather-card__city {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.weather-card__country {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 0.2rem;
+}
+
+.weather-card__datetime {
+  text-align: right;
+}
+
+.weather-card__date {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.weather-card__time {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* ---- Card Body ---- */
+.weather-card__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  gap: var(--space-md);
+}
+
+.weather-card__icon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.weather-card__icon {
+  width: 110px; height: 110px;
+  filter: drop-shadow(0 8px 24px rgba(79, 144, 245, 0.45));
+  animation: iconBounce 3s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.weather-card__condition {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: capitalize;
+  text-align: center;
+}
+
+.weather-card__temp-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.weather-card__temp {
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.weather-card__unit {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding-top: 8px;
+}
+
+/* ---- Card Stats Grid ---- */
+.weather-card__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  padding: 0 var(--space-lg) var(--space-lg);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--stat-bg);
+  border: 1px solid var(--stat-border);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.stat-item:hover {
+  background: var(--color-accent-glow);
+  border-color: var(--color-accent);
+  transform: scale(1.02);
+  box-shadow: 0 4px 16px var(--color-accent-glow);
+}
+
+.stat-item__icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.stat-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-item__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat-item__value {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   15. EMPTY STATE
+   ============================================================ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  animation: fadeIn 0.6s 0.3s ease both;
+}
+
+.empty-state__graphic {
+  font-size: 5rem;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.08); opacity: 0.85; }
+}
+
+.empty-state__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.empty-state__subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  max-width: 380px;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   16. FOOTER
+   ============================================================ */
+.footer {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--footer-color);
+  padding: var(--space-md) 0 var(--space-sm);
+  animation: fadeIn 0.6s 0.5s ease both;
+}
+
+/* ============================================================
+   17. SHARED ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================================
+   18. UTILITY: hidden helper
+   ============================================================ */
+[hidden] { display: none !important; }

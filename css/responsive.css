@@ -1,0 +1,177 @@
+/* ============================================================
+   Weather Dashboard — responsive.css
+   Media queries for Mobile · Tablet · Desktop
+   ============================================================ */
+
+/* ============================================================
+   LARGE DESKTOP  (>= 1200px)
+   ============================================================ */
+@media (min-width: 1200px) {
+  .weather-card__stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================================
+   TABLET  (768px – 1199px)
+   ============================================================ */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .weather-card__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   MOBILE  (<= 767px)
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Reduce outer padding */
+  .app-wrapper {
+    padding: var(--space-md) var(--space-sm);
+    gap: var(--space-md);
+  }
+
+  /* Header: stack or shrink */
+  .header {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-lg);
+  }
+
+  .header__title {
+    font-size: var(--text-lg);
+  }
+
+  .header__logo {
+    font-size: var(--text-lg);
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: var(--text-md);
+  }
+
+  /* Search bar: stack on very small screens */
+  .search-bar {
+    flex-wrap: wrap;
+  }
+
+  .search-bar__input-wrap {
+    flex: 1 1 100%; /* full row */
+  }
+
+  .btn--primary {
+    flex: 1;               /* stretch */
+    justify-content: center;
+  }
+
+  .btn--secondary {
+    flex: 0 0 auto;
+  }
+
+  /* Weather card */
+  .weather-card__header {
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-md) 0;
+  }
+
+  .weather-card__datetime {
+    text-align: left;
+  }
+
+  .weather-card__city {
+    font-size: var(--text-xl);
+  }
+
+  .weather-card__body {
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-md);
+    gap: var(--space-sm);
+  }
+
+  .weather-card__temp {
+    font-size: 3.5rem;
+  }
+
+  .weather-card__icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .weather-card__stats {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 var(--space-md) var(--space-md);
+    gap: var(--space-xs);
+  }
+
+  .stat-item__value {
+    font-size: var(--text-md);
+  }
+
+  /* Empty state */
+  .empty-state__graphic {
+    font-size: 3.5rem;
+  }
+
+  .empty-state__title {
+    font-size: var(--text-lg);
+  }
+}
+
+/* ============================================================
+   EXTRA SMALL MOBILE  (<= 380px)
+   ============================================================ */
+@media (max-width: 380px) {
+  .header__title {
+    font-size: var(--text-md);
+  }
+
+  .weather-card__city {
+    font-size: var(--text-lg);
+  }
+
+  .weather-card__temp {
+    font-size: 2.8rem;
+  }
+
+  .weather-card__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .btn--primary .btn__text {
+    display: none; /* only show arrow icon on tiny screens */
+  }
+
+  .btn--primary {
+    padding: 0.9rem;
+    flex: 0 0 auto;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION — respect user preference
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   HIGH CONTRAST — accessibility
+   ============================================================ */
+@media (forced-colors: active) {
+  .weather-card,
+  .header,
+  .search-bar__input,
+  .btn--primary,
+  .btn--secondary {
+    border: 2px solid ButtonText;
+  }
+}
